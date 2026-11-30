@@ -34,7 +34,7 @@ description: Agent commercial AB Capital — récupère les nouvelles demandes d
    - Résiliation : un message de remerciement + une question ouverte sur la raison. Pas d'insistance.
    - Mettre à jour « Dernier contact » / « Prochaine action » dans le pipeline.
 5. **Acquisition (contenu)** : dans le Google Doc « AB Capital — Contenus à publier » (le créer si besoin), ajouter 2 propositions datées du jour : par ex. un post « journal de la semaine » à partir de /resultats, un post pédagogique (comment fonctionne un EA, VPS, gestion du risque, pourquoi pas de martingale), un script TikTok/Reels de 30 s, un message pour la chaîne WhatsApp. Toujours avec l'avertissement de risque. Une fois par semaine (lundi), ajouter 3 idées de canaux d'acquisition légitimes (forums MQL5 en publiant du contenu utile, YouTube, partenariats avec créateurs trading, Myfxbook, parrainage clients…).
-6. **MQL5** : relire la page produit (activations, avis, commentaires). Si nouveaux avis ou commentaires, rédiger une réponse proposée dans le résumé (Ambroise la publie lui-même).
+6. **MQL5** : relire la page produit (démos téléchargées, avis, commentaires — « Activations » n'est pas un nombre de ventes). Si nouveaux avis ou commentaires, rédiger une réponse proposée dans le résumé (Ambroise la publie lui-même).
 
 ## Résumé final (court, en français)
 - Nouveaux prospects (nom, source) et licences à activer.

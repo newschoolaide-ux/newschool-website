@@ -15,7 +15,7 @@ description: Agent reporting — chaque lundi, rassemble les chiffres de la sema
 - Pipeline : tableur « AB Capital — Pipeline clients » → nouveaux prospects, essais en cours, conversions, taux essai → payant.
 - Netlify : nombre de soumissions du formulaire « essai » ; visites du site si disponibles.
 - Résultats du compte réel : page https://abcapital.ab-digital1.com/resultats (résultat de la semaine, cumul, date).
-- MQL5 : https://www.mql5.com/fr/market/product/212542 → prix, activations, démos téléchargées, nouveaux avis.
+- MQL5 : https://www.mql5.com/fr/market/product/212542 → prix, démos téléchargées, nouveaux avis (« Activations » n'est pas un nombre de ventes).
 
 **New School**
 - Metricool (brandId 7847785, Europe/Paris) : abonnés, portée, vues, engagement Instagram et TikTok ; meilleur post de la semaine.
