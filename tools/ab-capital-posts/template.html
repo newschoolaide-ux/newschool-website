@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Geist";src:url(fonts/Geist-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-italic.woff2) format("woff2")}
+:root{--bg:#0A0C0E;--card:#13171B;--line:rgba(237,234,227,.10);--tx:#EDEAE3;--tx2:#A9A59C;--tx3:#6F6C66;
+  --gold:#C9A35C;--gold2:#E3C88E;--up:#5DB08A;--dn:#D26B57;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Geist",Inter,sans-serif;--mono:"Geist Mono","JetBrains Mono",monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:relative;overflow:hidden;background:var(--bg)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(201,163,92,.20),transparent);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.06;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pad{position:absolute;inset:0;padding:84px 80px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:18px;font-family:var(--serif);font-size:38px}
+.mark{width:56px;height:56px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:26px}
+.badge{margin-left:auto;font-family:var(--mono);font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);
+  border:1px solid var(--line);padding:10px 18px;border-radius:99px;display:flex;align-items:center;gap:12px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--up);box-shadow:0 0 18px var(--up)}
+.kicker{font-family:var(--mono);font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.h1{font-family:var(--serif);font-size:104px;line-height:1.0;letter-spacing:-.01em}
+.h1 em{font-style:italic;color:var(--gold2)}
+.h2{font-family:var(--serif);font-size:78px;line-height:1.05}
+.h2 em{font-style:italic;color:var(--gold2)}
+.big{font-family:var(--mono);font-weight:500;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.muted{color:var(--tx2)}
+.body{font-size:38px;line-height:1.4;color:var(--tx2)}
+.body b{color:var(--tx);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px 44px}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);font-size:34px}
+.row:last-child{border-bottom:0}
+.row .m{font-family:var(--mono);font-size:36px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat .v{font-family:var(--mono);font-size:56px;letter-spacing:-.03em}
+.stat .l{font-size:26px;color:var(--tx2);margin-top:8px}
+.foot{margin-top:auto;display:flex;align-items:flex-end;gap:30px}
+.disc{font-size:21px;line-height:1.4;color:var(--tx3);flex:1}
+.pages{display:flex;gap:10px}
+.pages i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.pages i.on{background:var(--gold)}
+.cta{display:inline-flex;align-items:center;gap:18px;background:var(--gold);color:#0A0C0E;font-weight:600;font-size:40px;padding:30px 46px;border-radius:99px}
+.url{font-family:var(--mono);font-size:30px;color:var(--gold2)}
+.swipe{font-family:var(--mono);font-size:24px;color:var(--tx2);letter-spacing:.1em;text-transform:uppercase}
+svg text{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------- helpers ----------
+const fmtEur = (v, sign=true) => (sign && v>0?'+':v<0?'−':'') + Math.abs(v).toLocaleString('fr-FR',{minimumFractionDigits: Math.abs(v)%1?2:0, maximumFractionDigits:2}) + ' €';
+const fmtPct = (v) => (v>0?'+':v<0?'−':'') + Math.abs(v).toLocaleString('fr-FR',{maximumFractionDigits:1}) + ' %';
+const cls = v => v>0?'up':v<0?'dn':'muted';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DISC = "Compte réel Vantage, commissions incluses. Les performances passées ne préjugent pas des performances futures. Le trading comporte un risque de perte en capital. AB Digital n'est pas conseiller en investissement.";
+const header = (badge) => `<div class="top"><div class="mark">AB</div>AB Capital<div class="badge"><span class="dot"></span>${esc(badge)}</div></div>`;
+
+function curve(points, w, h, progress=1, color){
+  if(!points || points.length<2) return '';
+  const ys=points.map(p=>p.cumul), min=Math.min(0,...ys), max=Math.max(...ys);
+  const span=(max-min)||1, n=points.length;
+  const X=i=>40+i*(w-80)/(n-1), Y=v=>h-50-(v-min)*(h-110)/span;
+  const k=Math.max(1,Math.floor(progress*(n-1)));
+  const frac=progress*(n-1)-Math.floor(progress*(n-1));
+  let pts=[];for(let i=0;i<=k&&i<n;i++)pts.push([X(i),Y(ys[i])]);
+  if(k<n-1&&progress<1){const a=[X(k),Y(ys[k])],b=[X(k+1),Y(ys[k+1])];pts.push([a[0]+(b[0]-a[0])*frac,a[1]+(b[1]-a[1])*frac]);}
+  const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L');
+  const last=pts[pts.length-1];
+  const area=d+` L${last[0].toFixed(1)},${(h-50)} L40,${h-50} Z`;
+  const c=color||'#C9A35C';
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="40" x2="${w-40}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(237,234,227,.15)" stroke-dasharray="6 8"/>
+    <path d="${area}" fill="url(#g)"/>
+    <path d="${d}" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="12" fill="${c}"/><circle cx="${last[0]}" cy="${last[1]}" r="26" fill="${c}" opacity=".25"/>
+    <text x="40" y="${h-8}" font-size="24" fill="#6F6C66">${esc(points[0].date)}</text>
+    <text x="${w-40}" y="${h-8}" font-size="24" fill="#6F6C66" text-anchor="end">${esc(points[n-1].date)}</text>
+  </svg>`;
+}
+
+// ---------- carrousel 1080x1350 ----------
+function slides(D){
+  const N = 5, P = i => `<div class="pages">${Array.from({length:N},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`;
+  const foot = (i, extra='') => `<div class="foot"><div class="disc">${extra||DISC}</div>${P(i)}</div>`;
+  const trades = (D.trades||[]);
+  const s = [];
+  // 1. Accroche
+  s.push(`${header('Compte réel')}
+    <div style="margin-top:110px" class="kicker">${esc(D.jour_label)}</div>
+    <div class="h1" style="margin-top:34px">${D.accroche_html || esc(D.accroche)}</div>
+    <div style="margin-top:70px;display:flex;align-items:baseline;gap:30px">
+      <div class="big ${cls(D.resultat_jour_eur)}" style="font-size:150px">${fmtEur(D.resultat_jour_eur)}</div>
+      ${D.resultat_jour_pct!=null?`<div class="big ${cls(D.resultat_jour_pct)}" style="font-size:54px">${fmtPct(D.resultat_jour_pct)}</div>`:''}
+    </div>
+    <div class="swipe" style="margin-top:40px">Glisse pour le détail →</div>
+    ${foot(0)}`);
+  // 2. Trades
+  s.push(`${header('Séance du jour')}
+    <div class="h2" style="margin-top:80px">Les trades,<br><em>un par un.</em></div>
+    <div class="card" style="margin-top:56px">
+      ${trades.length? trades.slice(0,6).map(t=>`<div class="row"><span>${esc(t.heure||'')} · ${esc(t.sens||'')} ${esc(t.symbole||'XAUUSD')}</span><span class="m ${cls(t.resultat_eur)}">${fmtEur(t.resultat_eur)}</span></div>`).join('')
+        : `<div class="row"><span class="muted">Aucun trade : les filtres n'ont rien validé.</span></div>`}
+      ${trades.length>6?`<div class="row"><span class="muted">+ ${trades.length-6} autres trades</span></div>`:''}
+      <div class="row" style="border-top:1px solid rgba(237,234,227,.25)"><b style="font-weight:600">Total séance</b><span class="m ${cls(D.resultat_jour_eur)}">${fmtEur(D.resultat_jour_eur)}</span></div>
+    </div>
+    ${foot(1)}`);
+  // 3. Courbe
+  s.push(`${header('Depuis le ' + D.depuis)}
+    <div class="h2" style="margin-top:80px">Le cumul, <em>pertes comprises.</em></div>
+    <div style="margin-top:40px">${curve(D.serie, 920, 470, 1, '#C9A35C')}</div>
+    <div class="stats" style="margin-top:30px">
+      <div class="stat card"><div class="v ${cls(D.cumul_eur)}">${fmtEur(D.cumul_eur)}</div><div class="l">cumul depuis le ${esc(D.depuis)}</div></div>
+      <div class="stat card"><div class="v ${cls(D.cumul_pct)}">${fmtPct(D.cumul_pct)}</div><div class="l">sur ${fmtEur(D.capital_depart,false)} de départ</div></div>
+    </div>
+    ${foot(2)}`);
+  // 4. Lecon
+  s.push(`${header('Ce qu’il faut retenir')}
+    <div class="kicker" style="margin-top:110px">${esc(D.lecon_titre||'La leçon du jour')}</div>
+    <div class="h2" style="margin-top:34px">${D.lecon_html || esc(D.lecon)}</div>
+    <div class="body" style="margin-top:50px">${D.lecon_detail_html || esc(D.lecon_detail||'')}</div>
+    ${foot(3)}`);
+  // 5. CTA
+  s.push(`${header('Essai gratuit')}
+    <div class="h1" style="margin-top:110px">Regardez-le trader<br><em>sur votre écran.</em></div>
+    <div class="body" style="margin-top:50px"><b>14 jours gratuits</b> sur compte démo MetaTrader 5.<br>Sans argent réel. Sans carte bancaire.</div>
+    <div style="margin-top:70px"><span class="cta">Essai gratuit 14 jours →</span></div>
+    <div class="url" style="margin-top:36px">abcapital.ab-digital1.com</div>
+    ${foot(4, DISC + " AB Capital est une marque d'AB Digital (SAS). Location de logiciel, aucune gestion de compte pour des tiers.")}`);
+  return s;
+}
+
+// ---------- vidéo 1080x1920, t en secondes ----------
+const VIDEO_DURATION = 15;
+function videoFrame(D, t){
+  const glowY = 300 + Math.sin(t*0.6)*80;
+  const inA = ease((t-0.2)/0.8), outA = 1-ease((t-3.6)/0.4);
+  const inB = ease((t-4.0)/0.6), outB = 1-ease((t-8.0)/0.4);
+  const inC = ease((t-8.4)/0.6), outC = 1-ease((t-11.6)/0.4);
+  const inD = ease((t-12.0)/0.6);
+  const counter = D.resultat_jour_eur * ease((t-4.3)/1.8);
+  const cumulCounter = D.cumul_eur * ease((t-8.6)/2.6);
+  const tr = (a)=>`opacity:${a};transform:translateY(${(1-a)*60}px)`;
+  return `<div class="glow" style="width:1200px;height:1200px;left:-60px;top:${glowY}px"></div><div class="grain"></div>
+  <div class="pad" style="padding:150px 84px 200px">
+    ${header('Compte réel · live')}
+    <!-- A: accroche -->
+    <div style="position:absolute;left:84px;right:84px;top:520px;${tr(Math.min(inA,outA))}">
+      <div class="kicker">${esc(D.jour_label)}</div>
+      <div class="h1" style="font-size:124px;margin-top:40px">${D.accroche_html || esc(D.accroche)}</div>
+    </div>
+    <!-- B: compteur -->
+    <div style="position:absolute;left:84px;right:84px;top:520px;${tr(Math.min(inB,outB))}">
+      <div class="kicker">Résultat de la séance</div>
+      <div class="big ${cls(D.resultat_jour_eur)}" style="font-size:170px;margin-top:40px">${fmtEur(Math.round(counter*100)/100)}</div>
+      ${D.resultat_jour_pct!=null?`<div class="big ${cls(D.resultat_jour_pct)}" style="font-size:72px;margin-top:20px">${fmtPct(D.resultat_jour_pct)}</div>`:''}
+      <div class="card" style="margin-top:70px">
+        ${(D.trades||[]).slice(0,4).map((x,i)=>`<div class="row" style="opacity:${ease((t-5.0-i*0.35)/0.4)}"><span>${esc(x.heure||'')} · ${esc(x.sens||'')}</span><span class="m ${cls(x.resultat_eur)}">${fmtEur(x.resultat_eur)}</span></div>`).join('') || '<div class="row"><span class="muted">Aucun trade aujourd’hui : filtres non validés.</span></div>'}
+      </div>
+    </div>
+    <!-- C: courbe -->
+    <div style="position:absolute;left:84px;right:84px;top:470px;${tr(Math.min(inC,outC))}">
+      <div class="kicker">Depuis le ${esc(D.depuis)}</div>
+      <div class="big ${cls(D.cumul_eur)}" style="font-size:150px;margin-top:36px">${fmtEur(Math.round(cumulCounter))}</div>
+      <div class="big ${cls(D.cumul_pct)}" style="font-size:60px;margin-top:16px">${fmtPct(D.cumul_pct)} <span class="muted" style="font-size:36px">sur ${fmtEur(D.capital_depart,false)}</span></div>
+      <div style="margin-top:50px">${curve(D.serie, 912, 620, ease((t-8.6)/2.6), '#C9A35C')}</div>
+    </div>
+    <!-- D: CTA -->
+    <div style="position:absolute;left:84px;right:84px;top:560px;${tr(inD)}">
+      <div class="h1" style="font-size:118px">Regardez-le trader<br><em>sur votre écran.</em></div>
+      <div class="body" style="margin-top:56px;font-size:44px"><b>14 jours gratuits</b> sur compte démo.<br>Sans carte bancaire.</div>
+      <div style="margin-top:70px"><span class="cta" style="font-size:46px">Lien en bio →</span></div>
+      <div class="url" style="margin-top:40px;font-size:36px">abcapital.ab-digital1.com</div>
+    </div>
+    <div style="position:absolute;left:84px;right:84px;bottom:110px" class="disc"><span style="font-size:26px">${DISC}</span></div>
+  </div>`;
+}
+
+window.renderSlide = (D, i) => {
+  const st=document.getElementById('stage'); st.style.width='1080px'; st.style.height='1350px';
+  st.innerHTML = `<div class="glow" style="width:1100px;height:1100px;left:${i%2?-300:300}px;top:-420px"></div><div class="grain"></div><div class="pad">${slides(D)[i]}</div>`;
+  return slides(D).length;
+};
+window.renderVideo = (D, t) => {
+  const st=document.getElementById('stage'); st.style.width='1080px'; st.style.height='1920px';
+  st.innerHTML = videoFrame(D, t);
+};
+window.VIDEO_DURATION = VIDEO_DURATION;
+</script>
+</body>
+</html>

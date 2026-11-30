@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-27",
+  "jour_label": "Vendredi 27 novembre",
+  "accroche": "Il a coupé la perte en 8 minutes.",
+  "accroche_html": "Il a coupé la perte <em>en 8 minutes.</em>",
+  "resultat_jour_eur": 38.4,
+  "resultat_jour_pct": 1.5,
+  "trades": [
+    { "heure": "09:42", "sens": "Achat", "symbole": "XAUUSD", "resultat_eur": 46.1 },
+    { "heure": "14:31", "sens": "Vente", "symbole": "XAUUSD", "resultat_eur": -19.7 },
+    { "heure": "16:05", "sens": "Achat", "symbole": "XAUUSD", "resultat_eur": 12.0 }
+  ],
+  "cumul_eur": 725,
+  "cumul_pct": 34.5,
+  "capital_depart": 2100,
+  "depuis": "05.10.2026",
+  "serie": [
+    { "date": "05.10", "cumul": 0 }, { "date": "12.10", "cumul": 84 }, { "date": "19.10", "cumul": 61 },
+    { "date": "26.10", "cumul": 190 }, { "date": "02.11", "cumul": 268 }, { "date": "09.11", "cumul": 402 },
+    { "date": "16.11", "cumul": 519 }, { "date": "23.11", "cumul": 687 }, { "date": "27.11", "cumul": 725 }
+  ],
+  "lecon_titre": "La leçon du jour",
+  "lecon": "Une perte coupée vite vaut mieux qu'un espoir.",
+  "lecon_html": "Une perte coupée vite <em>vaut mieux qu'un espoir.</em>",
+  "lecon_detail_html": "Le trade de 14:31 n'a pas bougé : l'algorithme est sorti au bout de <b>8 minutes</b>, comme prévu. Pas de grille, pas de martingale, <b>une position à la fois</b>."
+}

@@ -1,0 +1,41 @@
+---
+name: ab-capital-posts
+description: Agent posts AB Capital — lit le relevé de trading du jour envoyé par Ambroise, fabrique le carrousel Instagram et la vidéo TikTok/Reels aux couleurs AB Capital, écrit les légendes et dépose tout dans Google Drive. Chaque matin ou à la demande.
+---
+
+# Agent posts AB Capital (Instagram + TikTok)
+
+## Source
+Chaque jour, Ambroise transfère le relevé de trading du compte réel (MT5 / Vantage) depuis `ambroise.bizollon@icloud.com` vers la boîte Gmail connectée (newschoolaide@gmail.com).
+Chercher dans Gmail : `from:ambroise.bizollon@icloud.com newer_than:2d`. Lire le mail et ses pièces jointes (HTML, PDF ou capture) avec get_thread puis download_gmail_attachment.
+Si aucun nouveau relevé (ou relevé déjà traité, voir le dossier Drive du jour), s'arrêter et le dire.
+
+## Règles
+1. Uniquement les chiffres du relevé (et de https://abcapital.ab-digital1.com/resultats pour le cumul et la courbe). Rien d'inventé, rien d'arrondi à son avantage. Les journées perdantes sont publiées aussi, avec la même mise en forme.
+2. Jamais « gain garanti », « revenu passif », « devenir riche », ni conseil d'investissement. L'avertissement de risque est sur chaque visuel (déjà dans le modèle) et à la fin de chaque légende.
+3. Rien n'est publié : tout est déposé dans Google Drive, Ambroise publie lui-même.
+
+## Fabrication
+1. Extraire du relevé : date, trades (heure, sens, symbole, résultat en €), résultat de la séance en € et en %, solde. Récupérer sur /resultats le cumul, le % et la date de départ (05.10.2026, capital 2 100 €) et construire la série du cumul (un point par séance ou par semaine).
+2. Choisir l'angle du jour (le meilleur possible, adapté au jour) :
+   - Grosse journée → « résultat » : accroche sur le chiffre.
+   - Journée perdante → « transparence » : « On publie aussi les jours rouges », expliquer la perte coupée.
+   - Aucun trade → « discipline » : « Aujourd'hui il n'a rien fait, et c'est voulu ».
+   - Nouveau record / cap (ex. +30 %) → « jalon ».
+   - Sinon → « pédagogie » : un mécanisme du robot (RSI, filtres, sortie à 8 minutes, une position à la fois, pas de martingale).
+   Accroche courte (6 à 9 mots), style direct ; mettre en `<em>` la fin de phrase à souligner en doré.
+3. Écrire le JSON (format : `tools/ab-capital-posts/exemple.json`) puis lancer :
+   `node tools/ab-capital-posts/generate.js <donnees.json> <dossier_sortie>`
+   → `carrousel-1..5.png` (1080×1350, Instagram), `video.mp4` (1080×1920, 15 s, TikTok/Reels), `couverture-video.png`.
+   Regarder les images produites (Read) : texte qui déborde, chiffres faux → corriger le JSON et relancer.
+4. Légendes dans `legendes.txt` :
+   - **Instagram (carrousel)** : accroche, 3-5 lignes de contexte, appel à l'action « Essai gratuit 14 jours, lien en bio », avertissement de risque, 8-12 hashtags (#trading #or #xauusd #metatrader5 #tradingalgorithmique #robotdetrading #forex #bourse …).
+   - **TikTok / Reels (vidéo)** : légende courte (1-2 lignes) + 4-6 hashtags, texte à dire en voix off (facultatif), suggestion de son tendance « finance / suspense » à ajouter dans l'appli (la vidéo est muette).
+   - Format conseillé du jour (vidéo ou carrousel en priorité) et heure de publication conseillée (en général 12h-13h ou 18h-20h).
+
+## Dépôt Google Drive
+- Dossier racine « AB Capital — Posts » (le créer s'il n'existe pas), puis un sous-dossier `AAAA-MM-JJ — <angle>`.
+- Y envoyer les PNG, la vidéo MP4 et les légendes (Google Doc « Légendes ») avec create_file (pour les fichiers binaires : `base64Content` = `sha256:<hash>:<chemin absolu>`, `disableConversionToGoogleType: true`).
+
+## Résumé final
+Angle choisi, accroche, format conseillé, heure conseillée, lien du dossier Drive.
