@@ -14,7 +14,9 @@ description: Agent stats MQL5 — chaque matin, relève les chiffres de la page 
    `newer_than:1d (mql5 OR metaquotes OR "mql5.com")` → ventes / locations (produit, montant, durée), nouveaux avis (note, texte), nouveaux commentaires, messages privés, versements.
    Ne jamais citer le nom ni le pseudo complet d'un acheteur dans le rapport : produit, montant, pays si indiqué suffisent.
 3. **Historique** : Google Sheet « AB Capital — Stats MQL5 » (le créer s'il n'existe pas) avec les colonnes :
-   Date · Prix USD · Démos téléchargées · Nb avis · Note moyenne · Nb commentaires · Version · Ventes du jour (mails) · CA du jour USD (mails) · Notes.
+   Date · Prix USD · Démos téléchargées · Démos +24 h · Nb avis · Note moyenne · Nb commentaires · Version · Ventes du jour (mails) · Ventes (saisie) · CA du jour USD · Notes.
+   « Démos +24 h » = compteur public du jour moins celui de la veille (c'est la mesure principale des démos : MQL5 n'envoie pas de mail pour les démos).
+   « Ventes (saisie) » est remplie à la main par Ambroise depuis son espace vendeur (cumul total de ventes) : ne jamais l'écraser. Pour les ventes, priorité aux mails MQL5 s'il y en a, sinon la dernière saisie (variation = saisie du jour − saisie précédente), sinon écrire « ventes non renseignées » sans rien inventer.
    Ajouter une ligne par jour (une seule par date : si elle existe déjà, la mettre à jour).
 
 ## Règles
