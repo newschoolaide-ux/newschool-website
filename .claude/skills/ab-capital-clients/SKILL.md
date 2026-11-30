@@ -29,7 +29,7 @@ description: Agent commercial AB Capital — récupère les nouvelles demandes d
    - J0 : accusé de réception + étapes suivantes ; ajouter dans le résumé « ⚠️ licence à activer pour <compte> ».
    - J3 : « tout tourne bien ? » + rappel des réglages VPS.
    - J7 : point à mi-parcours, lien vers /resultats.
-   - J12 : fin d'essai proche, présenter les deux formules et le tarif fondateur (nombre de places restantes lu sur /tarifs), liens de paiement Stripe du site.
+   - J12 : fin d'essai proche, présenter les deux formules et le tarif fondateur (nombre de places restantes lu dans le Sheet « AB Capital - Résultats site », ligne Type « places » (le site l'affiche depuis ce Sheet)), liens de paiement Stripe du site.
    - J16 sans réponse : un dernier message court, puis Perdu.
    - Résiliation : un message de remerciement + une question ouverte sur la raison. Pas d'insistance.
    - Mettre à jour « Dernier contact » / « Prochaine action » dans le pipeline.
