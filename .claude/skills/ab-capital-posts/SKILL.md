@@ -10,7 +10,9 @@ Chaque jour, Ambroise transfère le relevé de trading du compte réel (MT5 / Va
 Chercher dans Gmail (le relevé peut arriver transféré automatiquement depuis iCloud, avec l'adresse du courtier comme expéditeur) :
 `newer_than:2d (from:ambroise.bizollon@icloud.com OR vantage OR metaquotes OR metatrader OR "daily confirmation" OR "daily statement" OR statement OR relevé)`.
 Ne garder que les relevés du compte réel AB Capital (pas les newsletters ni les pubs du courtier). Lire le mail et ses pièces jointes (HTML, PDF ou capture) avec get_thread puis download_gmail_attachment.
-Si aucun nouveau relevé (ou relevé déjà traité, voir le dossier Drive du jour), s'arrêter et le dire.
+Prendre la **date de la séance écrite dans le relevé** (ligne « A/C No … AAAA.MM.JJ »), pas la date d'envoi du mail. Ne traiter que le relevé de la **dernière séance de trading** (la veille, ou le vendredi quand on est lundi). Un relevé plus ancien (renvoi, test, transfert en retard) est ignoré. Si un dossier Drive existe déjà pour cette date de séance, s'arrêter : déjà traité.
+Si aucun relevé ne remplit ces conditions, s'arrêter et le dire en une ligne.
+Ne jamais faire apparaître le numéro de compte ni le nom du titulaire sur les visuels ou les légendes.
 
 ## Règles
 1. Uniquement les chiffres du relevé (et de https://abcapital.ab-digital1.com/resultats pour le cumul et la courbe). Rien d'inventé, rien d'arrondi à son avantage. Les journées perdantes sont publiées aussi, avec la même mise en forme.
