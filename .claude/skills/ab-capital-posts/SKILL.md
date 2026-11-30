@@ -7,7 +7,9 @@ description: Agent posts AB Capital — lit le relevé de trading du jour envoy�
 
 ## Source
 Chaque jour, Ambroise transfère le relevé de trading du compte réel (MT5 / Vantage) depuis `ambroise.bizollon@icloud.com` vers la boîte Gmail connectée (newschoolaide@gmail.com).
-Chercher dans Gmail : `from:ambroise.bizollon@icloud.com newer_than:2d`. Lire le mail et ses pièces jointes (HTML, PDF ou capture) avec get_thread puis download_gmail_attachment.
+Chercher dans Gmail (le relevé peut arriver transféré automatiquement depuis iCloud, avec l'adresse du courtier comme expéditeur) :
+`newer_than:2d (from:ambroise.bizollon@icloud.com OR vantage OR metaquotes OR metatrader OR "daily confirmation" OR "daily statement" OR statement OR relevé)`.
+Ne garder que les relevés du compte réel AB Capital (pas les newsletters ni les pubs du courtier). Lire le mail et ses pièces jointes (HTML, PDF ou capture) avec get_thread puis download_gmail_attachment.
 Si aucun nouveau relevé (ou relevé déjà traité, voir le dossier Drive du jour), s'arrêter et le dire.
 
 ## Règles
