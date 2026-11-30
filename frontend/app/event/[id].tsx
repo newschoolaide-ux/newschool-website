@@ -102,8 +102,15 @@ export default function EventDetailScreen() {
 
   const handleShare = async () => {
     try {
+      // Lien public : ouvre la School dans l'app si elle est installée,
+      // sinon propose l'App Store / Google Play (page servie par le backend, route /s/<id>).
+      const link = `${process.env.EXPO_PUBLIC_BACKEND_URL}/s/${id}`;
+      const when = currentEvent?.start_time
+        ? format(new Date(currentEvent.start_time), "EEEE d MMMM 'à' HH:mm", { locale: fr })
+        : null;
+      const details = [when, currentEvent?.location_name].filter(Boolean).join(' · ');
       await Share.share({
-        message: `Rejoignez-moi à "${currentEvent?.name}" sur New School ! ${currentEvent?.location_name}`,
+        message: `Viens à "${currentEvent?.name}" avec moi sur New School 🙌\n${details}\n\n👉 ${link}`,
       });
     } catch (error) {
       console.error('Share error:', error);
