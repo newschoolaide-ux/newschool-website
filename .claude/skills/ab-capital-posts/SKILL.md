@@ -43,3 +43,6 @@ Ne jamais faire apparaître le numéro de compte ni le nom du titulaire sur les 
 
 ## Résumé final
 Angle choisi, accroche, format conseillé, heure conseillée, lien du dossier Drive.
+
+## Journal commun
+À la fin, pour chaque chose créée ou modifiée (brouillon, post, fichier Drive, ligne de Sheet, post Metricool…), ajouter une ligne au Google Sheet « Journal des agents » (`1hW9qsuODos2a4Q1QfE3u-HtGyGRYP4pyFJ2vnDzRwlg`) : Date · Heure · Agent · Où · Ce qui a été modifié · Lien. Si rien n'a été modifié, une seule ligne « rien à faire aujourd'hui ». L'agent veille du soir s'en sert pour le récap.

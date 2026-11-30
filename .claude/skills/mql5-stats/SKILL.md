@@ -31,3 +31,6 @@ description: Agent stats MQL5 — chaque matin, relève les chiffres de la page 
 - Nouveaux avis et commentaires, avec pour chacun une **réponse proposée** (polie, factuelle, sans promesse de gain, avec rappel du risque si on parle de performance) qu'Ambroise publiera lui-même.
 - 1 à 2 actions si les chiffres le justifient (ex. démos qui montent mais pas de vente → relancer via un post ; avis négatif → répondre vite).
 - Lien de la feuille d'historique.
+
+## Journal commun
+À la fin, pour chaque chose créée ou modifiée (brouillon, post, fichier Drive, ligne de Sheet, post Metricool…), ajouter une ligne au Google Sheet « Journal des agents » (`1hW9qsuODos2a4Q1QfE3u-HtGyGRYP4pyFJ2vnDzRwlg`) : Date · Heure · Agent · Où · Ce qui a été modifié · Lien. Si rien n'a été modifié, une seule ligne « rien à faire aujourd'hui ». L'agent veille du soir s'en sert pour le récap.

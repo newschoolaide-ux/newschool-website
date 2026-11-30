@@ -42,3 +42,6 @@ description: Agent commercial AB Capital — récupère les nouvelles demandes d
 - Conversions / résiliations.
 - Contenus proposés (titres) + lien du Doc et du pipeline.
 - Toute question que l'agent n'a pas pu trancher.
+
+## Journal commun
+À la fin, pour chaque chose créée ou modifiée (brouillon, post, fichier Drive, ligne de Sheet, post Metricool…), ajouter une ligne au Google Sheet « Journal des agents » (`1hW9qsuODos2a4Q1QfE3u-HtGyGRYP4pyFJ2vnDzRwlg`) : Date · Heure · Agent · Où · Ce qui a été modifié · Lien. Si rien n'a été modifié, une seule ligne « rien à faire aujourd'hui ». L'agent veille du soir s'en sert pour le récap.
