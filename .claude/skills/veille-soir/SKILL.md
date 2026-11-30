@@ -28,6 +28,12 @@ Pour chacun : noter la version (identifiant de version renvoyé par `read`) et l
 
 **Page MQL5** : https://www.mql5.com/fr/market/product/212542 (prix, démos téléchargées, avis) — seulement les changements, le détail est dans le rapport MQL5 du matin.
 
+## Chiffres à saisir dans le Plan patrimoine
+Le Plan patrimoine garde ses saisies dans le navigateur d'Ambroise : aucun agent ne peut les remplir. Le soir, lister les chiffres nouveaux à y reporter, avec l'onglet concerné, par exemple :
+- Comptes algo : solde du compte réel (« Balance » du dernier relevé Vantage), résultat du jour et du mois.
+- Business : nouveaux abonnés / MRR AB Capital (Stripe), ventes MQL5.
+Ne lister que des chiffres réellement nouveaux depuis la veille.
+
 ## Règles
 - Lecture seule partout, sauf : ajouter les lignes du jour dans « Veille — Historique » et remplacer les instantanés du dossier « Veille — Instantanés ».
 - Le premier soir, il n'y a pas d'historique : tout enregistrer comme point de départ et le dire.
@@ -38,4 +44,5 @@ Pour chacun : noter la version (identifiant de version renvoyé par `read`) et l
 2. **Artefacts** : pour chacun, « inchangé » ou ce qui a changé (et quand).
 3. **Site AB Capital** : places fondateurs (ex. « 7 → 6 places restantes 🔥 »), prix, résultat affiché, pages modifiées et ce qui a changé ; incohérences (site ≠ feuille, séance pas à jour).
 4. **MQL5** : changements du jour s'il y en a.
-5. **À faire demain** : 1 à 3 actions concrètes si quelque chose le justifie (ex. mettre à jour la dernière séance du site, plus que 2 places → post « dernières places »).
+5. **À saisir dans le Plan patrimoine** : la liste ci-dessus (onglet → chiffre).
+6. **À faire demain** : 1 à 3 actions concrètes si quelque chose le justifie (ex. mettre à jour la dernière séance du site, plus que 2 places → post « dernières places »).

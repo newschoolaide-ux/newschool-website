@@ -34,3 +34,11 @@ description: Agent stats MQL5 — chaque matin, relève les chiffres de la page 
 
 ## Journal commun
 À la fin, pour chaque chose créée ou modifiée (brouillon, post, fichier Drive, ligne de Sheet, post Metricool…), ajouter une ligne au Google Sheet « Journal des agents » (`1hW9qsuODos2a4Q1QfE3u-HtGyGRYP4pyFJ2vnDzRwlg`) : Date · Heure · Agent · Où · Ce qui a été modifié · Lien. Si rien n'a été modifié, une seule ligne « rien à faire aujourd'hui ». L'agent veille du soir s'en sert pour le récap.
+
+## Remplir l'artefact « Objectifs MQL5 Gold Scalper »
+Artefact : https://claude.ai/artifact/LTuYn3fpsU8TDxNBEfAV2W. Le lundi et le 1er de chaque mois uniquement :
+- Lire l'artefact (outil Artifact, `read`) et repérer la ligne `const REAL=[...];` : un élément par mois, dans l'ordre déc. 26, janv. 27, … nov. 27, au format `{demos:N,locations:N}`.
+- Calculer pour chaque mois écoulé ou en cours : démos téléchargées dans le mois (différence du compteur public, d'après la feuille « AB Capital — Stats MQL5 ») et locations / ventes du mois (mails ou saisie). Mois en cours = chiffres partiels.
+- Publier l'artefact (`url` + `edits`) en remplaçant **uniquement** cette ligne. Ne rien toucher d'autre. Si la ligne n'est pas trouvée telle quelle, ne rien publier et le signaler.
+- Si les nouvelles valeurs sont identiques aux anciennes, ne rien publier.
+- Noter la modification (ancien → nouveau) dans le Journal des agents.

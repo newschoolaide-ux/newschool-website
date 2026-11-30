@@ -37,6 +37,14 @@ Ne jamais faire apparaître le numéro de compte ni le nom du titulaire sur les 
    - **TikTok / Reels (vidéo)** : légende courte (1-2 lignes) + 4-6 hashtags, texte à dire en voix off (facultatif), suggestion de son tendance « finance / suspense » à ajouter dans l'appli (la vidéo est muette).
    - Format conseillé du jour (vidéo ou carrousel en priorité) et heure de publication conseillée (en général 12h-13h ou 18h-20h).
 
+## Remplir le Sheet « AB Capital - Résultats site »
+Feuille `1WNeKrvvsXpnLeYWxoThD5uyEIqJBVCISZ4sJtdpRnvk` (elle alimente le tableau de bord AB Capital – Pilotage et le point du lundi).
+- Si la date de séance du relevé n'a **aucune** ligne Type « trade » : ajouter une ligne `Date (AAAA-MM-JJ) · Resultat (Closed P/L, virgule décimale) · Commentaire · trade`.
+- Commentaire dans le style des lignes existantes : nombre de trades, gagnants/perdants, et comment chacun est sorti (sortie `[sl …]` en gain = « stop suiveur » ; `[tp …]` = « objectif Fibonacci » ; perte courte ≈ 8 min = « coupé en 8 minutes » ; grosse perte ≈ 5 % = « coupé par la perte max (5 %) »). Aucun trade = `0 · Aucun signal validé`.
+- Si la ligne existe déjà (saisie par Ambroise), ne jamais la modifier ; signaler un écart éventuel.
+- Ne jamais toucher aux lignes « correction » ni « places ».
+- Noter l'ajout dans le Journal des agents.
+
 ## Dépôt Google Drive
 - Dossier racine « AB Capital — Posts » (le créer s'il n'existe pas), puis un sous-dossier `AAAA-MM-JJ — <angle>`.
 - Y envoyer les PNG, la vidéo MP4 et les légendes (Google Doc « Légendes ») avec create_file (pour les fichiers binaires : `base64Content` = `sha256:<hash>:<chemin absolu>`, `disableConversionToGoogleType: true`).
