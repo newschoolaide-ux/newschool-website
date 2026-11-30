@@ -1,6 +1,6 @@
 ---
 name: newschool-reseaux
-description: Agent réseaux sociaux New School — analyse Instagram et TikTok via Metricool, puis prépare le planning de la semaine en posts « à valider ». À lancer chaque lundi ou à la demande.
+description: Agent réseaux sociaux New School — chaque jour un script TikTok prêt à tourner (d'après les vidéos qui ont le mieux marché), et le lundi l'analyse Instagram/TikTok et le planning de la semaine en posts « à valider ».
 ---
 
 # Agent réseaux New School — faire exploser l'appli
@@ -16,7 +16,14 @@ description: Agent réseaux sociaux New School — analyse Instagram et TikTok v
 2. Si Metricool refuse un post sans visuel, l'écrire à la place dans le Google Doc « New School — Posts à produire » avec la description précise du visuel / de la vidéo à tourner.
 3. Pas de faux témoignages, pas de faux chiffres d'utilisateurs, pas d'usurpation de marques ou de personnes.
 
-## Déroulé
+## Chaque jour : le script TikTok du jour
+- Stats TikTok 28 jours (vues TKPO07, likes TKPO08, partages TKPO10) : identifier les 3 meilleures vidéos (dont celle à 22 846 vues de novembre 2026) et leur recette.
+- Un script prêt à tourner : accroche des 2 premières secondes, 5 à 8 plans (15-30 s) filmés en vrai à Lyon, texte à l'écran, son conseillé, appel à l'action + commentaire épinglé, légende + hashtags, heure de publication.
+- En haut du Google Doc « New School — Scripts TikTok » (le créer si besoin).
+- Du 5 janvier au 7 février 2027 : un script sur deux en anglais (« New in Lyon? »), voir le Google Doc « New School — Plan Erasmus janvier 2027 ».
+- Ne jamais proposer de relancer par mail ESN CosmoLyon, BDE INSA, Lyon 1, Lyon 3, Crous, BDE ENS, BDE CPE (déjà relancés jusqu'au « dernier message » en novembre 2026).
+
+## Le lundi
 1. **Analyse** (7 et 28 derniers jours) : abonnés, portée, vues, engagement par post pour Instagram et TikTok (getAnalyticsAvailableMetrics puis getAnalyticsDataByMetrics). Identifier les 3 meilleurs et les 3 moins bons posts et pourquoi (format, accroche, heure).
 2. **Créneaux** : getBestTimeToPostByNetwork pour Instagram et TikTok.
 3. **Déjà planifié** : getScheduledPosts sur les 7 prochains jours pour éviter les doublons.
